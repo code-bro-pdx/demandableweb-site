@@ -1,4 +1,4 @@
-# demandableweb-site
+# demandableweb official website
 The code and infrastructure powering the demandableweb.io web site.
 
 # The Demandable Web Project - What the heck is Demandable Web?
@@ -17,7 +17,7 @@ Our mission is to empower individuals and professionals alike by providing a sec
 - **Integrity:** Utilizing blockchain architecture to provide an immutable and verifiable history of service interactions.
 
 ## Getting Started
-The Demandable Web platform is accessible at [www.demandableweb.io](http://www.demandableweb.io). The site is currently powered by Grav CMS and deployed via static hosting services provided by Porkbun. 
+The Demandable Web platform is accessible at [www.demandableweb.io](http://www.demandableweb.io). Smart Contracts in Solidity demonstrating proof of concept are available in the Demandable Web Core repo here on Github. The demandable web website is a proprietary, custom flat, static website deployed via static hosting services provided by Porkbun. 
 
 ## Contribution Guidelines
 We encourage developers interested in the evolution of decentralized marketplaces to review our contribution guidelines (see our `docs/` directory) before submitting pull requests.
