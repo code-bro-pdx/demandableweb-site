@@ -168,15 +168,13 @@ h4 {
   margin: 0;
 }
 
-/* Sticky Header
-   NOTE: If logo-full.png has dark text, change .site-header background to #FFFFFF,
-   .primary-nav a color to var(--navy), and .nav-toggle span background to var(--navy). */
+/* Sticky Header */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--navy);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
@@ -187,9 +185,26 @@ h4 {
   gap: 1rem;
 }
 
-.brand-logo img {
-  height: 38px;
-  width: auto;
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.brand-accent {
+  color: var(--accent);
 }
 
 .primary-nav {
@@ -199,7 +214,7 @@ h4 {
 }
 
 .primary-nav a {
-  color: #E5E7EB;
+  color: var(--navy);
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
@@ -207,13 +222,13 @@ h4 {
 }
 
 .primary-nav a:hover {
-  color: #FFFFFF;
+  color: var(--accent);
 }
 
 .nav-toggle {
   display: none;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.5rem;
   cursor: pointer;
@@ -228,7 +243,7 @@ h4 {
   display: block;
   height: 2px;
   width: 100%;
-  background: #FFFFFF;
+  background: var(--navy);
   border-radius: 2px;
 }
 
@@ -747,12 +762,12 @@ h4 {
     top: 72px;
     left: 0;
     right: 0;
-    background: var(--navy);
+    background: var(--surface);
     flex-direction: column;
     align-items: flex-start;
     padding: 1.25rem;
     gap: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--border);
   }
 
   .primary-nav.open {
