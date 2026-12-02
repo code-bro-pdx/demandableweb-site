@@ -313,19 +313,7 @@ h4 {
 }
 
 .hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 3rem;
-  align-items: center;
-}
-
-.hero-copy {
-  max-width: 720px;
-}
-
-.hero-mark {
-  width: 100%;
-  height: auto;
+  max-width: 820px;
 }
 
 .status-badge {
@@ -772,16 +760,6 @@ h4 {
 
   .hero {
     padding: 3.5rem 0 3.25rem;
-  }
-
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .hero-mark {
-    max-width: 240px;
-    margin: 0 auto;
   }
 
   .milestones-box,
