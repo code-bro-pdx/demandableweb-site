@@ -1,242 +1,206 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Demandable Web builds smart contract escrow and agreement infrastructure—starting with Demandable Home for the home services sector. Smart Contract Escrow Milestones 1 & 2 complete in early proof of concept.">
-  <meta name="theme-color" content="#132238">
-  <title>Demandable Web &amp; Demandable Home — Smart Contract Escrow for Home Services</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
+document.addEventListener('DOMContentLoaded', () => {
 
-  <script>
-    window.DW_ANALYTICS = {
-      measurementId: '', // Paste GA4 Measurement ID (G-XXXXXXXXXX) when ready
-      enabled: true,
-      anonymizeIp: true,
-      trackScrollDepth: true,
-      trackOutboundLinks: true,
-      trackPodcasts: true,
-      debug: false
-    };
-  </script>
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  // --- Particle Background ---
+  const canvas = document.getElementById('particles-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const PARTICLE_COUNT = 55;
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.speedY = (Math.random() - 0.5) * 0.35;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        const colors = ['224,114,79','232,155,108','55,199,192'];
+        this.color = colors[Math.floor(Math.random()*colors.length)];
+      }
+      update() {
+        this.x += this.speedX; this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(224,114,79,${0.06 * (1 - dist/140)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      connectParticles();
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  }
 
-  <!-- Sticky Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-logo" aria-label="Demandable Web — Home">
-        <img src="assets/img/logo-full.png" alt="Demandable Web">
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="#demandable-home">Demandable Home</a>
-        <a href="#steps">STEPS Protocol</a>
-        <a href="#podcasts">Podcasts</a>
-        <a href="#culture">Culture</a>
-        <a href="#press">Press</a>
-        <a href="#connect" class="btn btn-primary btn-sm">Connect</a>
-      </nav>
-    </div>
-  </header>
+  // --- Carousel ---
+  const track = document.querySelector('.carousel-track');
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  const prevBtn = document.querySelector('.carousel-arrow.prev');
+  const nextBtn = document.querySelector('.carousel-arrow.next');
+  let currentSlide = 0;
+  let autoSlideInterval;
+  function goToSlide(n) {
+    if (!track || slides.length === 0) return;
+    currentSlide = ((n % slides.length) + slides.length) % slides.length;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.forEach((d, i) => { d.classList.toggle('active', i === currentSlide); d.setAttribute('aria-selected', i === currentSlide); });
+  }
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+  if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetAuto(); });
+  if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetAuto(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { goToSlide(i); resetAuto(); }));
+  function resetAuto() { clearInterval(autoSlideInterval); autoSlideInterval = setInterval(nextSlide, 6000); }
+  resetAuto();
 
-  <main id="main-content">
+  // --- SPA Navigation ---
+  const navItems = document.querySelectorAll('.nav-item[data-page]');
+  const pageSections = document.querySelectorAll('.page-section');
+  const footerLinks = document.querySelectorAll('.footer-links a[data-page]');
+  const carouselCTAs = document.querySelectorAll('.carousel-cta a[data-page]');
 
-    <!-- ===================== HERO ===================== -->
-    <section id="top" class="hero">
-      <div class="container hero-inner">
-        <div class="status-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          EARLY PROOF OF CONCEPT &bull; MILESTONES 1 &amp; 2 COMPLETE
-        </div>
-        <h1>Trust Shouldn’t Be a Slogan. It Should Be the Architecture.</h1>
-        <p class="hero-lead">
-          <strong>Demandable Web</strong> is building smart contract escrow and agreement infrastructure—starting with <strong>Demandable Home</strong>, designed to close the gap between promise and performance for homeowners and independent service professionals.
-        </p>
-        <div class="hero-actions">
-          <a href="#demandable-home" class="btn btn-primary">How Escrow Milestones Work</a>
-          <a href="#podcasts" class="btn btn-outline">Listen to the Deep Dives</a>
-        </div>
-        <p class="stage-note">
-          Current stage: Smart Contract Escrow Milestones 1 &amp; 2 have been validated in an executable test environment. Live consumer transactions are not yet active.
-        </p>
-      </div>
-    </section>
+  function showPage(pageId, scrollToId) {
+    pageSections.forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(pageId);
+    if (target) target.classList.add('active');
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.page === pageId));
 
-    <!-- ===================== TWO-LAYER ARCHITECTURE & ESCROW ===================== -->
-    <section id="demandable-home" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">The Gap Between Promise &amp; Performance</span>
-          <h2>Demandable Web Underneath. Demandable Home on Top.</h2>
-          <p class="section-lead">
-            Homeowners risk paying upfront deposits and hoping the work gets finished right. Independent service professionals put in the skill and labor and hope they don’t end up chasing unpaid invoices—or surrendering their margins to lead-gen middlemen.
-          </p>
-        </div>
+    if (scrollToId) {
+      // Let the section become visible before measuring its position.
+      requestAnimationFrame(() => {
+        const anchor = document.getElementById(scrollToId);
+        if (anchor) {
+          anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        <div class="grid-2 arch-cards">
-          <article class="card">
-            <span class="card-tag">Underlying Engine</span>
-            <h3>Demandable Web</h3>
-            <p>The smart contract escrow and agreement engine built to make high-stakes agreements clearer, more accountable, and verifiable in code—not just paperwork.</p>
-          </article>
-          <article class="card card-accent">
-            <span class="card-tag">Home Services Product</span>
-            <h3>Demandable Home</h3>
-            <p>Applies that infrastructure directly to the home services sector—giving homeowners peace of mind and independent tradespeople guaranteed, transparent payouts without crypto jargon.</p>
-          </article>
-        </div>
+    // Report the virtual page view to GA4. This SPA swaps sections without a
+    // document reload, so analytics needs an explicit hit per navigation.
+    if (window.DWAnalytics && typeof window.DWAnalytics.trackPageView === 'function') {
+      window.DWAnalytics.trackPageView(pageId, scrollToId);
+    }
+  }
 
-        <div class="milestones-box">
-          <div class="milestones-head">
-            <h3>What Milestones 1 &amp; 2 Proved in Our Test Environment</h3>
-            <span class="badge-verified">Validated in PoC</span>
-          </div>
-          <ol class="steps-flow">
-            <li>
-              <span class="step-num">01</span>
-              <h4>Clear Terms Upfront</h4>
-              <p>Homeowner and service professional establish defined project stages, obligations, and checkpoints before a single dollar moves.</p>
-            </li>
-            <li>
-              <span class="step-num">02</span>
-              <h4>Protected Funds</h4>
-              <p>Value is locked inside a smart contract escrow mechanism rather than held unilaterally by one party or stalled in slow third-party accounts.</p>
-            </li>
-            <li>
-              <span class="step-num">03</span>
-              <h4>Verified Release</h4>
-              <p>Funds are released automatically only when the agreed-upon milestone conditions are met and verified.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
+  // Plain links (not nav/submenu/footer items, which are wired below) that
+  // carry data-scroll: switch page, then smooth-scroll to the anchor.
+  document.querySelectorAll('a[data-scroll]:not(.footer-links a)').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage(el.dataset.page || 'home', el.dataset.scroll);
+    });
+  });
 
-    <!-- ===================== THE STEPS PROTOCOL ===================== -->
-    <section id="steps" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Our Code &amp; Our Compass</span>
-          <h2>The STEPS Protocol</h2>
-          <p class="section-lead">
-            Five non-negotiable principles that govern both the technology we engineer and the way we treat the people who use and build it.
-          </p>
-        </div>
+  navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      if (item.dataset.page) { e.preventDefault(); showPage(item.dataset.page, item.dataset.scroll); }
+    });
+    item.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && item.dataset.page) { e.preventDefault(); showPage(item.dataset.page, item.dataset.scroll); }
+    });
+  });
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-letter" aria-hidden="true">S</div>
-            <h3>Security</h3>
-            <p>Agreements locked in tamper-resistant smart contracts—and psychological safety inside our team to speak truth without politics.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-letter" aria-hidden="true">T</div>
-            <h3>Transparency</h3>
-            <p>Clear scopes, visible milestones, and merit-based visibility instead of opaque pay-to-play algorithms.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-letter" aria-hidden="true">E</div>
-            <h3>Equity</h3>
-            <p>A fairer service economy where value flows to the people doing the work, not extractive lead-gen middlemen.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-letter" aria-hidden="true">P</div>
-            <h3>Privacy</h3>
-            <p>Your data stays yours. Minimal data exposure and personal dignity built in from the ground up.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-letter" aria-hidden="true">S</div>
-            <h3>Simplicity</h3>
-            <p>Plain-English interfaces that hide blockchain complexity behind an everyday experience anyone can use.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+  document.querySelectorAll('.submenu-item[data-page]').forEach(item => {
+    item.addEventListener('click', (e) => { e.stopPropagation(); if (item.dataset.page) showPage(item.dataset.page, item.dataset.scroll); });
+    item.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && item.dataset.page) { e.stopPropagation(); e.preventDefault(); showPage(item.dataset.page, item.dataset.scroll); } });
+  });
 
-    <!-- ===================== DEEP DIVE PODCASTS ===================== -->
-    <section id="podcasts" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Audio Briefings</span>
-          <h2>Deep Dive Podcasts</h2>
-          <p class="section-lead">
-            Plain-language audio explorations of the trust crisis in home services, why legacy aggregators are broken, and the long-term vision behind Demandable Web.
-          </p>
-        </div>
+  footerLinks.forEach(link => {
+    link.addEventListener('click', (e) => { e.preventDefault(); if (link.dataset.page) showPage(link.dataset.page, link.dataset.scroll); });
+  });
 
-        <div class="grid-3 podcast-grid">
-          <article class="card podcast-card">
-            <div class="podcast-meta">Episode 01 &bull; 23 min</div>
-            <h3>Demandable Web’s Decentralized Home Service Revolution</h3>
-            <p>How verifiable trust, smart contract escrow, and transparent terms rebuild the home services experience around homeowners and independent pros.</p>
-            <audio controls preload="metadata" src="assets/podcasts/deep-dive-1-decentralized-home-service-revolution.m4a">
-              Your browser does not support inline audio playback.
-              <a href="assets/podcasts/deep-dive-1-decentralized-home-service-revolution.m4a">Download Episode 01</a>.
-            </audio>
-            <div class="podcast-links">
-              <a href="assets/podcasts/deep-dive-1-decentralized-home-service-revolution.m4a" target="_blank" rel="noopener">Open Player</a>
-              <a href="assets/podcasts/deep-dive-1-decentralized-home-service-revolution.m4a" download>Download M4A</a>
-            </div>
-          </article>
+  carouselCTAs.forEach(link => {
+    link.addEventListener('click', (e) => { e.preventDefault(); if (link.dataset.page) showPage(link.dataset.page, link.dataset.scroll); });
+  });
 
-          <article class="card podcast-card">
-            <div class="podcast-meta">Episode 02 &bull; 23 min</div>
-            <h3>Web3 Fixes the Home Service Trust Crisis</h3>
-            <p>Why traditional review platforms fail both sides of the transaction—and how architectural accountability addresses the root cause.</p>
-            <audio controls preload="metadata" src="assets/podcasts/deep-dive-2-web3-fixes-the-trust-crisis.m4a">
-              Your browser does not support inline audio playback.
-              <a href="assets/podcasts/deep-dive-2-web3-fixes-the-trust-crisis.m4a">Download Episode 02</a>.
-            </audio>
-            <div class="podcast-links">
-              <a href="assets/podcasts/deep-dive-2-web3-fixes-the-trust-crisis.m4a" target="_blank" rel="noopener">Open Player</a>
-              <a href="assets/podcasts/deep-dive-2-web3-fixes-the-trust-crisis.m4a" download>Download M4A</a>
-            </div>
-          </article>
+  // --- FAQ Accordion ---
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-question').setAttribute('aria-expanded', 'false'); });
+      if (!wasOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
 
-          <article class="card podcast-card">
-            <div class="podcast-meta">Episode 03 &bull; 22 min</div>
-            <h3>Replacing Predatory Aggregators with Demandable Web</h3>
-            <p>Ending the lead-fee trap with portable reputation, upfront scope clarity, and direct agreements between homeowners and skilled pros.</p>
-            <audio controls preload="metadata" src="assets/podcasts/deep-dive-3-replacing-predatory-aggregators.m4a">
-              Your browser does not support inline audio playback.
-              <a href="assets/podcasts/deep-dive-3-replacing-predatory-aggregators.m4a">Download Episode 03</a>.
-            </audio>
-            <div class="podcast-links">
-              <a href="assets/podcasts/deep-dive-3-replacing-predatory-aggregators.m4a" target="_blank" rel="noopener">Open Player</a>
-              <a href="assets/podcasts/deep-dive-3-replacing-predatory-aggregators.m4a" download>Download M4A</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+  // --- Contact Form ---
+  const contactForm = document.getElementById('contact-form');
+  const charField = document.getElementById('contact-content');
+  const charCount = document.getElementById('char-count');
+  if (charField && charCount) {
+    charField.addEventListener('input', () => {
+      const len = charField.value.length;
+      charCount.textContent = `${len}/750`;
+      if (len > 750) { charField.value = charField.value.substring(0, 750); charCount.textContent = '750/750'; }
+    });
+  }
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const captcha = document.getElementById('captcha-check');
+      if (!captcha || !captcha.checked) { alert('Please complete the CAPTCHA verification.'); return; }
+      alert('Thank you for reaching out! We will respond within 48 hours.');
+      contactForm.reset();
+      if (charCount) charCount.textContent = '0/750';
+    });
+  }
 
-    <!-- ===================== CULTURE & COMPANY STRUCTURE ===================== -->
-    <section id="culture" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">How We Are Building the Company</span>
-          <h2>You Can’t Build a New Architecture for Trust Using an Old Architecture for Power.</h2>
-          <p class="section-lead">
-            A company’s culture always leaks into its code. We are locking in our operating philosophy before we scale.
-          </p>
-        </div>
+  // --- Scroll to Top ---
+  const scrollTopBtn = document.querySelector('.scroll-top');
+  if (scrollTopBtn) {
+    window.addEventListener('scroll', () => { scrollTopBtn.classList.toggle('visible', window.scrollY > 400); });
+    scrollTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
 
-        <div class="grid-3">
-          <article class="card">
-            <h3>Shared, Rotating Leadership</h3>
-            <p>Co-founders guiding specialized teams led by a <strong>Team Leader</strong> and <strong>Co-Leader</strong> who rotate roles on a regular cadence (monthly or quarterly). Leadership is a muscle everyone builds—never a throne.</p>
-          </article>
-          <article class="card">
-            <h3>Collaboration Over Competition</h3>
-            <p>We reject cutthroat internal politics and zero-sum thinking. Our doctrine is simple: <strong>we all rise and fall as one</strong>—centered on personal empowerment so every builder expands into their full capability.</p>
-          </article>
-          <article class="card">
-            <h3>Our “Fuh-Dat” Culture
+  // --- Mobile Submenu Toggle ---
+  document.querySelectorAll('.nav-item.has-submenu').forEach(item => {
+    item.addEventListener('click', function(e) {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        const sub = this.querySelector('.submenu');
+        if (sub) sub.classList.toggle('show');
+      }
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-item')) {
+      document.querySelectorAll('.submenu.show').forEach(s => s.classList.remove('show'));
+    }
+  });
+
+  // Show home by default
+  showPage('home');
+});
