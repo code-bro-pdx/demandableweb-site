@@ -27,6 +27,11 @@
   box-sizing: border-box;
 }
 
+* {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
